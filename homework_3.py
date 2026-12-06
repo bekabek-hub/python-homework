@@ -2,11 +2,9 @@ TRIP_COST = 20  # стоимость одной поездки
 
 
 class TransportCard:
-    def __init__(self, owner, balance=0):
-        if balance < 0:
-            raise ValueError("Баланс не может быть отрицательным")
+    def __init__(self, owner):
         self.__owner = owner  # приватный владелец
-        self.__balance = balance  # приватный баланс
+        self.__balance = 0  # приватный баланс, изначально 0
 
     def get_owner(self):
         return self.__owner
@@ -18,36 +16,35 @@ class TransportCard:
         if amount <= 0:
             raise ValueError("Сумма пополнения должна быть положительной")
         self.__balance += amount
-        print(f"Карта {self.__owner}: пополнение на {amount}. Баланс: {self.__balance}")
 
     def pay_for_trip(self):
         if self.__balance < TRIP_COST:
-            raise ValueError(f"Карта {self.__owner}: недостаточно средств")
+            raise ValueError("Недостаточно средств на карте")
         self.__balance -= TRIP_COST
-        print(f"Карта {self.__owner}: оплата поездки {TRIP_COST}. Баланс: {self.__balance}")
 
 
-card1 = TransportCard("Бекчоро", 100)
-card2 = TransportCard("Айжан", 30)
+card1 = TransportCard("Иван")
+card2 = TransportCard("Айсулуу")
 
-card1.add_money(50)
+card1.add_money(100)
+card2.add_money(30)
+
 card1.pay_for_trip()
+card1.pay_for_trip()
+card2.pay_for_trip()
 
-# демонстрация ошибки 1: некорректное пополнение
-try:
-    card1.add_money(-10)
-except ValueError as e:
-    print(e)
+print(f"Владелец: {card1.get_owner()}, баланс: {card1.get_balance()}")
+print(f"Владелец: {card2.get_owner()}, баланс: {card2.get_balance()}")
 
-# демонстрация ошибки 2: некорректный баланс при создании
-try:
-    TransportCard("Тест", -5)
-except ValueError as e:
-    print(e)
-
-# демонстрация ошибки 3: недостаточно средств (отдельный блок, не внутри except)
+# демонстрация ошибки: недостаточно средств
 try:
     card2.pay_for_trip()
     card2.pay_for_trip()
-except ValueError as e:
-    print(e)
+except ValueError as error:
+    print(error)
+
+# демонстрация ошибки: отрицательная сумма пополнения
+try:
+    card1.add_money(-50)
+except ValueError as error:
+    print(error)
